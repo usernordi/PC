@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PCStore — готовые ПК в Ташкенте</title>
+  <style>
+    /* ===================== Базовые стили и переменные ===================== */
+    :root {
+      --bg: #0b0e14;
+      --card: #141a24;
+      --accent: #4f8cff;
+      --green: #22c55e;
+      --text: #e6edf3;
+      --muted: #8b98a9;
+      --border: #263041;
+      --radius: 14px;
+      --blue: #4f8cff;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ===================== Кнопки ===================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 11px 18px;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform .15s ease, background .2s ease, border-color .2s ease, opacity .2s ease;
+      user-select: none;
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #3f7be8; }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: #fff; }
+
+    .btn-full { width: 100%; }
+
+    /* ===================== Шапка ===================== */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 14, 20, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 64px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: .2px;
+    }
+    .logo span { color: var(--accent); }
+
+    .nav {
+      display: flex;
+      gap: 22px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .nav a:hover { color: var(--text); }
+
+    /* ===================== Hero ===================== */
+    .hero {
+      padding: 72px 0 56px;
+      border-bottom: 1px solid var(--border);
+      background:
+        radial-gradient(700px 300px at 15% 0%, rgba(79, 140, 255, .18), transparent 60%),
+        radial-gradient(600px 300px at 90% 10%, rgba(34, 197, 94, .10), transparent 60%);
+    }
+
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(28px, 5vw, 46px);
+      line-height: 1.15;
+      max-width: 900px;
+    }
+
+    .hero p.sub {
+      margin: 0 0 26px;
+      color: var(--muted);
+      font-size: clamp(15px, 2vw, 18px);
+      max-width: 720px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .badge .check { color: var(--green); font-weight: 700; }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* ===================== Секции ===================== */
+    .section { padding: 56px 0; }
+
+    .section-head { margin-bottom: 26px; }
+    .section-head h2 {
+      margin: 0 0 8px;
+      font-size: clamp(22px, 3.5vw, 32px);
+    }
+    .section-head p { margin: 0; color: var(--muted); }
+
+    /* ===================== Фильтры ===================== */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 18px;
+      margin-bottom: 26px;
+    }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .chip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all .18s ease;
+    }
+    .chip:hover { color: var(--text); border-color: #35425a; }
+    .chip.active {
+      background: rgba(79, 140, 255, .16);
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 0 0 1px rgba(79, 140, 255, .35) inset;
+    }
+
+    .checkbox {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 14px;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--card);
+    }
+    .checkbox input { accent-color: var(--accent); width: 16px; height: 16px; cursor: pointer; }
+    .checkbox:hover { color: var(--text); }
+
+    /* ===================== Каталог ===================== */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: #35425a;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, .35);
+    }
+
+    .card-emoji {
+      font-size: 40px;
+      line-height: 1;
+      background: #0f141d;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .tag {
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #0f141d;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .tag.stock { color: var(--green); border-color: rgba(34, 197, 94, .45); background: rgba(34, 197, 94, .10); }
+    .tag.order { color: var(--blue); border-color: rgba(79, 140, 255, .45); background: rgba(79, 140, 255, .10); }
+
+    .card h3 { margin: 0; font-size: 18px; }
+
+    .specs {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .scenario-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .scenario-tags .tag { color: #cfe0ff; border-color: rgba(79, 140, 255, .3); background: rgba(79, 140, 255, .08); }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: auto;
+    }
+    .price {
+      font-size: 22px;
+      font-weight: 800;
+    }
+    .price-sum {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: var(--muted);
+      padding: 46px 16px;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      background: var(--card);
+    }
+
+    /* ===================== Как заказать ===================== */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .step {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      transition: border-color .18s ease, transform .18s ease;
+    }
+    .step:hover { border-color: #35425a; transform: translateY(-3px); }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(79, 140, 255, .16);
+      color: #cfe0ff;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .step h3 { margin: 0 0 8px; font-size: 18px; }
+    .step p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    /* ===================== Футер ===================== */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .footer strong { color: var(--text); }
+
+    /* ===================== Модальное окно ===================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 12, .72);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .2s ease, visibility .2s ease;
+    }
+    .modal-overlay.open { opacity: 1; visibility: visible; }
+
+    .modal {
+      width: 100%;
+      max-width: 480px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      transform: translateY(10px) scale(.98);
+      transition: transform .2s ease;
+    }
+    .modal-overlay.open .modal { transform: translateY(0) scale(1); }
+
+    .modal h3 { margin: 0 0 6px; font-size: 20px; }
+    .modal .modal-sub {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .modal .modal-sub strong { color: #cfe0ff; }
+
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .field input,
+    .field textarea {
+      width: 100%;
+      background: #0f141d;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      color: var(--text);
+      font: inherit;
+      font-size: 15px;
+      transition: border-color .18s ease, box-shadow .18s ease;
+    }
+    .field textarea { resize: vertical; min-height: 84px; }
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(79, 140, 255, .18);
+    }
+    .field input.invalid { border-color: #ef4444; }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .modal-actions .btn { flex: 1; }
+
+    .modal-success {
+      display: none;
+      text-align: center;
+      padding: 22px 6px;
+      color: var(--green);
+      font-weight: 700;
+      font-size: 18px;
+    }
+    .modal.success .modal-form { display: none; }
+    .modal.success .modal-success { display: block; }
+
+    /* ===================== Адаптив ===================== */
+    @media (max-width: 720px) {
+      .nav { gap: 14px; font-size: 13px; }
+      .hero { padding: 48px 0 40px; }
+      .section { padding: 44px 0; }
+    }
+    @media (max-width: 420px) {
+      .header-inner { height: 58px; }
+      .logo { font-size: 18px; }
+      .nav { gap: 10px; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== Шапка ===================== -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#top" class="logo">PC<span>Store</span></a>
+      <nav class="nav">
+        <a href="#catalog">Сборки</a>
+        <a href="#how">Как заказать</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ===================== Hero ===================== -->
+    <section class="hero">
+      <div class="container">
+        <h1>Готовые ПК под вашу задачу — без «а вдруг не подойдёт»</h1>
+        <p class="sub">
+          Собираем и тестируем в Ташкенте: проверяем совместимость, прогоняем стресс-тест
+          и записываем видеоотчёт. Вы забираете готовый ПК с уверенностью, что он собран правильно.
+        </p>
+
+        <div class="badges">
+          <span class="badge"><span class="check">✓</span> Проверка совместимости</span>
+          <span class="badge"><span class="check">✓</span> Видеоотчёт стресс-теста</span>
+          <span class="badge"><span class="check">✓</span> Выдача сегодня в шоуруме</span>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#catalog" class="btn btn-primary">Смотреть сборки</a>
+          <a href="#how" class="btn btn-ghost">Как заказать</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Каталог ===================== -->
+    <section class="section" id="catalog">
+      <div class="container">
+        <div class="section-head">
+          <h2>Сборки</h2>
+          <p>Выберите сценарий — покажем готовые конфигурации с ценами в USD и сумах.</p>
+        </div>
+
+        <!-- Фильтры -->
+        <div class="filters">
+          <div class="chips" id="chips" role="tablist" aria-label="Фильтр по сценарию"></div>
+          <label class="checkbox">
+            <input type="checkbox" id="inStockOnly" />
+            Только в наличии в шоуруме
+          </label>
+        </div>
+
+        <!-- Сетка карточек (рендерится из JS) -->
+        <div class="grid" id="catalogGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===================== Как заказать ===================== -->
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section-head">
+          <h2>Как заказать</h2>
+          <p>Три простых шага до готового ПК с видеоотчётом.</p>
+        </div>
+
+        <div class="steps">
+          <article class="step">
+            <div class="step-num">1</div>
+            <h3>Выберите сборку</h3>
+            <p>Ориентируйтесь на сценарий и бюджет. Если сомневаетесь — оставьте заявку, подскажем.</p>
+          </article>
+          <article class="step">
+            <div class="step-num">2</div>
+            <h3>Оставьте заявку</h3>
+            <p>Укажите имя и телефон/Telegram. Менеджер свяжется, подтвердит наличие и детали.</p>
+          </article>
+          <article class="step">
+            <div class="step-num">3</div>
+            <h3>Получите с видеоотчётом</h3>
+            <p>Соберём, проверим совместимость, прогоним стресс-тест и запишем видео. Забирайте в шоуруме.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== Футер ===================== -->
+  <footer class="footer" id="contacts">
+    <div class="container footer-inner">
+      <div><strong>PC Store</strong> · Ташкент</div>
+      <div>Telegram: <strong>@pcstore_uz</strong> · Тел: <strong>+998 90 000 00 00</strong></div>
+    </div>
+  </footer>
+
+  <!-- ===================== Модальное окно заявки ===================== -->
+  <div class="modal-overlay" id="modalOverlay" aria-hidden="true">
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-form">
+        <h3 id="modalTitle">Оставить заявку</h3>
+        <p class="modal-sub">Сборка: <strong id="modalBuildName">—</strong></p>
+
+        <form id="leadForm" novalidate>
+          <div class="field">
+            <label for="leadName">Имя *</label>
+            <input id="leadName" name="name" type="text" placeholder="Как к вам обращаться" required />
+          </div>
+
+          <div class="field">
+            <label for="leadContact">Телефон / Telegram *</label>
+            <input id="leadContact" name="contact" type="text" placeholder="+998 90 000 00 00 или @username" required />
+          </div>
+
+          <div class="field">
+            <label for="leadComment">Комментарий</label>
+            <textarea id="leadComment" name="comment" placeholder="Пожелания по сборке, сроки, вопросы"></textarea>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="btn btn-ghost" id="modalCancel">Отмена</button>
+            <button type="submit" class="btn btn-primary">Отправить</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="modal-success" id="modalSuccess">✓ Заявка отправлена</div>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================
+       Данные каталога
+       ============================================================ */
+    const BUILDS = [
+      {
+        id: 'starter-esports',
+        name: 'Starter Esports',
+        scenario: 'esports',
+        price: 780,
+        inStock: true,
+        emoji: '🎮',
+        specs: 'Ryzen 5 5600 · RTX 4060 · 16 ГБ DDR4 · 1 ТБ NVMe',
+        tags: ['CS2 240+ FPS', 'Valorant 300+ FPS']
+      },
+      {
+        id: 'pro-esports',
+        name: 'Pro Esports',
+        scenario: 'esports',
+        price: 1650,
+        inStock: false,
+        emoji: '🕹️',
+        specs: 'Ryzen 7 7800X3D · RTX 4070 Super · 32 ГБ DDR5 · 2 ТБ NVMe',
+        tags: ['CS2 400+ FPS', '1440p']
+      },
+      {
+        id: 'creator-4k',
+        name: 'Creator 4K',
+        scenario: 'editing',
+        price: 2100,
+        inStock: true,
+        emoji: '🎬',
+        specs: 'Ryzen 9 7900X · RTX 4070 Ti · 64 ГБ DDR5 · 2 ТБ NVMe',
+        tags: ['4K timeline', 'DaVinci/Premiere']
+      },
+      {
+        id: 'local-llm',
+        name: 'Local LLM Station',
+        scenario: 'llm',
+        price: 3400,
+        inStock: false,
+        emoji: '🤖',
+        specs: 'Ryzen 9 7950X · RTX 4090 24 ГБ · 64 ГБ DDR5 · 4 ТБ NVMe',
+        tags: ['LLM 70B (quant)', 'Stable Diffusion']
+      },
+      {
+        id: 'silent-office',
+        name: 'Silent Office',
+        scenario: 'office',
+        price: 520,
+        inStock: true,
+        emoji: '🪟',
+        specs: 'Ryzen 5 8600G · iGPU · 16 ГБ DDR5 · 1 ТБ NVMe · тихий корпус',
+        tags: ['< 25 дБ', 'Офис/учёба']
+      },
+      {
+        id: 'silent-compact',
+        name: 'Silent Compact',
+        scenario: 'office',
+        price: 690,
+        inStock: true,
+        emoji: '🧊',
+        specs: 'Ryzen 7 8700G · iGPU · 32 ГБ DDR5 · 1 ТБ NVMe · mini-ITX',
+        tags: ['< 22 дБ', 'Mini-ITX']
+      }
+    ];
+
+    /* Чипы фильтра: значение + подпись */
+    const SCENARIOS = [
+      { value: 'all', label: 'Все' },
+      { value: 'esports', label: 'Киберспорт' },
+      { value: 'editing', label: '4K-монтаж' },
+      { value: 'llm', label: 'Локальный LLM' },
+      { value: 'office', label: 'Тихий офис' }
+    ];
+
+    const USD_TO_UZS = 12700; // курс пересчёта
+    const LEADS_KEY = 'pcstore_leads'; // ключ localStorage
+
+    /* ============================================================
+       Состояние фильтров
+       ============================================================ */
+    const state = {
+      scenario: 'all',
+      inStockOnly: false
+    };
+
+    /* ============================================================
+       Ссылки на DOM-элементы
+       ============================================================ */
+    const chipsEl = document.getElementById('chips');
+    const inStockEl = document.getElementById('inStockOnly');
+    const gridEl = document.getElementById('catalogGrid');
+
+    const modalOverlay = document.getElementById('modalOverlay');
+    const modalEl = document.getElementById('modal');
+    const modalBuildName = document.getElementById('modalBuildName');
+    const modalCancel = document.getElementById('modalCancel');
+    const modalSuccess = document.getElementById('modalSuccess');
+    const leadForm = document.getElementById('leadForm');
+    const leadName = document.getElementById('leadName');
+    const leadContact = document.getElementById('leadContact');
+    const leadComment = document.getElementById('leadComment');
+
+    let currentBuild = null; // выбранная сборка для заявки
+    let successTimer = null; // таймер закрытия после успеха
+
+    /* ============================================================
+       Утилиты
+       ============================================================ */
+    // Форматирование цены в сумах с разделителями тысяч
+    function formatSum(usd) {
+      const sum = usd * USD_TO_UZS;
+      return sum.toLocaleString('ru-RU') + ' сум';
+    }
+
+    // Экранирование HTML для безопасности вставки строк
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /* ============================================================
+       Рендер чипов фильтра
+       ============================================================ */
+    function renderChips() {
+      chipsEl.innerHTML = SCENARIOS.map(s => `
+        <button
+          type="button"
+          class="chip ${state.scenario === s.value ? 'active' : ''}"
+          data-scenario="${s.value}"
+          role="tab"
+          aria-selected="${state.scenario === s.value}"
+        >${escapeHtml(s.label)}</button>
+      `).join('');
+    }
+
+    /* ============================================================
+       Фильтрация каталога
+       ============================================================ */
+    function getFilteredBuilds() {
+      return BUILDS.filter(build => {
+        const matchScenario = state.scenario === 'all' || build.scenario === state.scenario;
+        const matchStock = !state.inStockOnly || build.inStock;
+        return matchScenario && matchStock;
+      });
+    }
+
+    /* ============================================================
+       Рендер каталога
+       ============================================================ */
+    function renderCatalog() {
+      const items = getFilteredBuilds();
+
+      // Пустой результат
+      if (items.length === 0) {
+        gridEl.innerHTML = `<div class="empty">Нет сборок под выбранные фильтры</div>`;
+        return;
+      }
+
+      gridEl.innerHTML = items.map(build => {
+        const stockTag = build.inStock
+          ? `<span class="tag stock">В наличии</span>`
+          : `<span class="tag order">Под заказ</span>`;
+
+        const scenarioTags = build.tags
+          .map(t => `<span class="tag">${escapeHtml(t)}</span>`)
+          .join('');
+
+        return `
+          <article class="card">
+            <div class="card-emoji" aria-hidden="true">${build.emoji}</div>
+
+            <div class="card-tags">
+              ${stockTag}
+            </div>
+
+            <h3>${escapeHtml(build.name)}</h3>
+            <p class="specs">${escapeHtml(build.specs)}</p>
+
+            <div class="scenario-tags">${scenarioTags}</div>
+
+            <div class="price-row">
+              <div>
+                <div class="price">$${build.price}</div>
+                <div class="price-sum">≈ ${formatSum(build.price)}</div>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="btn btn-primary btn-full"
+              data-apply="${build.id}"
+            >Оставить заявку</button>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /* ============================================================
+       Обработчики фильтров
+       ============================================================ */
+    chipsEl.addEventListener('click', (e) => {
+      const chip = e.target.closest('.chip');
+      if (!chip) return;
+      state.scenario = chip.dataset.scenario;
+      renderChips();
+      renderCatalog();
+    });
+
+    inStockEl.addEventListener('change', (e) => {
+      state.inStockOnly = e.target.checked;
+      renderCatalog();
+    });
+
+    /* ============================================================
+       Открытие / закрытие модального окна
+       ============================================================ */
+    function openModal(build) {
+      currentBuild = build;
+      modalBuildName.textContent = build.name;
+
+      // Сброс формы и состояния успеха
+      leadForm.reset();
+      leadName.classList.remove('invalid');
+      leadContact.classList.remove('invalid');
+      modalEl.classList.remove('success');
+      clearTimeout(successTimer);
+
+      modalOverlay.classList.add('open');
+      modalOverlay.setAttribute('aria-hidden', 'false');
+      leadName.focus();
+    }
+
+    function closeModal() {
+      modalOverlay.classList.remove('open');
+      modalOverlay.setAttribute('aria-hidden', 'true');
+      modalEl.classList.remove('success');
+      clearTimeout(successTimer);
+      currentBuild = null;
+    }
+
+    // Делегирование клика по кнопкам "Оставить заявку"
+    gridEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-apply]');
+      if (!btn) return;
+      const build = BUILDS.find(b => b.id === btn.dataset.apply);
+      if (build) openModal(build);
+    });
+
+    // Закрытие по кнопке "Отмена"
+    modalCancel.addEventListener('click', closeModal);
+
+    // Закрытие по клику на фон
+    modalOverlay.addEventListener('click', (e) => {
+      if (e.target === modalOverlay) closeModal();
+    });
+
+    // Закрытие по Esc
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modalOverlay.classList.contains('open')) {
+        closeModal();
+      }
+    });
+
+    /* ============================================================
+       Отправка заявки
+       ============================================================ */
+    leadForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const name = leadName.value.trim();
+      const contact = leadContact.value.trim();
+
+      // Валидация обязательных полей
+      let valid = true;
+      if (!name) { leadName.classList.add('invalid'); valid = false; }
+      if (!contact) { leadContact.classList.add('invalid'); valid = false; }
+      if (!valid) return;
+
+      // Формируем лид
+      const lead = {
+        buildId: currentBuild ? currentBuild.id : null,
+        buildName: currentBuild ? currentBuild.name : null,
+        priceUsd: currentBuild ? currentBuild.price : null,
+        name,
+        contact,
+        comment: leadComment.value.trim(),
+        createdAt: new Date().toISOString()
+      };
+
+      // Сохраняем в localStorage
+      try {
+        const raw = localStorage.getItem(LEADS_KEY);
+        const leads = raw ? JSON.parse(raw) : [];
+        leads.push(lead);
+        localStorage.setItem(LEADS_KEY, JSON.stringify(leads));
+      } catch (err) {
+        // Если localStorage недоступен — не ломаем UX
+        console.warn('Не удалось сохранить заявку в localStorage:', err);
+      }
+
+      // Показываем успех и закрываем через 1.2 сек
+      modalEl.classList.add('success');
+      successTimer = setTimeout(closeModal, 1200);
+    });
+
+    /* ============================================================
+       Инициализация
+       ============================================================ */
+    function init() {
+      renderChips();
+      renderCatalog();
+    }
+
+    init();
+  </script>
+</body>
+</html>
